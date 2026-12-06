@@ -15,8 +15,18 @@ interface DbAdapter {
 
 let adapterPromise: Promise<DbAdapter> | null = null;
 
+// Bersihkan nilai DATABASE_URL yang mungkin ter-paste lengkap dengan prefix/kutip
+// (mis. `DATABASE_URL='postgresql://...'`). Defensif agar koneksi tetap jalan.
+function cleanDbUrl(raw?: string): string | undefined {
+  if (!raw) return raw;
+  let s = raw.trim();
+  if (s.startsWith("DATABASE_URL=")) s = s.slice("DATABASE_URL=".length).trim();
+  if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) s = s.slice(1, -1).trim();
+  return s;
+}
+
 async function makeAdapter(): Promise<DbAdapter> {
-  const url = process.env.DATABASE_URL;
+  const url = cleanDbUrl(process.env.DATABASE_URL);
   if (url) {
     const { Pool } = await import("pg");
     const needsSsl = /sslmode=require/.test(url) || process.env.PGSSL === "true";
