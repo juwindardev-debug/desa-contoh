@@ -118,7 +118,9 @@ export function Footer() {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
-              <a href={`tel:${village.phone}`} className="text-white/60 hover:text-white">{village.phone}</a>
+              <a href={`tel:${village.phone}`} className="text-white/60 hover:text-white">
+                {village.phone} <span className="ml-1 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-white/70">contoh</span>
+              </a>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
@@ -129,6 +131,7 @@ export function Footer() {
               <span className="text-white/60">{village.jamKerja}</span>
             </li>
           </ul>
+          <p className="mt-3 text-[11px] italic text-white/40">Kontak & alamat bersifat contoh (data simulasi) — bukan kontak resmi.</p>
         </div>
 
         <div>

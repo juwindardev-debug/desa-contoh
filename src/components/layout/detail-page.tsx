@@ -57,6 +57,7 @@ export function DetailPage({
                   <span className="text-[rgb(var(--muted))]">{village.jamKerja}</span>
                 </li>
               </ul>
+              <p className="mt-2 text-[10px] italic text-[rgb(var(--muted))]">Kontak contoh (data simulasi).</p>
               <a
                 href="/pengaduan"
                 className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-brand-600 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-700"

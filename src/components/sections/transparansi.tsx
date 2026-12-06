@@ -121,12 +121,15 @@ export function Transparansi() {
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-500/10 text-blue-600">
                   <Wallet className="h-5 w-5" />
                 </span>
-                <p className="text-xs font-medium text-[rgb(var(--muted))]">Surplus / Defisit</p>
+                <p className="text-xs font-medium text-[rgb(var(--muted))]">Surplus Anggaran</p>
               </div>
               <p className="mt-3 text-xl font-extrabold text-brand-600 dark:text-brand-300">
                 {formatRupiah(apbdes.totalPendapatan - apbdes.totalBelanja, true)}
               </p>
-              <p className="mt-2 text-[11px] text-[rgb(var(--muted))]">Pendapatan − Belanja</p>
+              <p className="mt-2 text-[11px] text-[rgb(var(--muted))]">Pagu pendapatan − pagu belanja</p>
+              <p className="mt-1 text-[11px] font-semibold text-[rgb(var(--muted))]">
+                Surplus Realisasi: {formatRupiah(apbdes.realisasiPendapatan - apbdes.realisasiBelanja, true)}
+              </p>
             </div>
           </Reveal>
           <Reveal delay={3}>

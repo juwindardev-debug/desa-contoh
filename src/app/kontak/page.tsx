@@ -21,6 +21,10 @@ export default function Page() {
       icon={<Phone className="h-7 w-7" />}
       breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Pelayanan" }, { label: "Kontak & Jam Layanan" }]}
     >
+      <div className="mb-5 flex items-start gap-3 rounded-2xl border border-gold-500/30 bg-gold-400/10 p-4 text-sm text-gold-800 dark:text-gold-200">
+        <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gold-400/30 text-xs font-bold">!</span>
+        <p><b>Data contoh/simulasi.</b> Nomor telepon, alamat, dan email di halaman ini adalah placeholder untuk demonstrasi — <b>bukan kontak resmi</b>. Ganti dengan kontak resmi desa sebelum publikasi.</p>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         {kontak.map((k) => (
           <div key={k.label} className="card-surface flex items-start gap-3 p-5">

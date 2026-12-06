@@ -54,6 +54,7 @@ export function Navbar() {
             <div className="flex items-center gap-5">
               <a href={`tel:${village.phone}`} className="flex items-center gap-1.5 transition hover:text-white">
                 <Phone className="h-3.5 w-3.5" /> {village.phone}
+                <span className="rounded bg-gold-400/20 px-1.5 py-0.5 text-[10px] font-semibold text-gold-200">contoh</span>
               </a>
               <span className="text-white/30">|</span>
               <span>{village.jamKerja}</span>
