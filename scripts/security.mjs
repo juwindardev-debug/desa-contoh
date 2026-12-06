@@ -42,7 +42,7 @@ const admin = jar(), wargaA = jar(), wargaB = jar(), anon = jar();
   ck("Warga A akses endpoint admin => 401", (await req(wargaA, "GET", "/api/admin/penduduk")).status === 401);
   ck("Warga A akses /api/pengajuan (admin) => 401", (await req(wargaA, "GET", "/api/pengajuan")).status === 401);
   // login admin
-  r = await req(admin, "POST", "/api/auth/login", { username: "admin", password: "admin123" });
+  r = await req(admin, "POST", "/api/auth/login", { username: process.env.ADMIN_USERNAME || "admin", password: process.env.ADMIN_PASSWORD || "admin123" });
   ck("Admin login", r.status === 200);
   ck("Admin akses endpoint warga => 401", (await req(admin, "GET", "/api/warga/dashboard")).status === 401);
 
@@ -104,7 +104,7 @@ const admin = jar(), wargaA = jar(), wargaB = jar(), anon = jar();
   console.log("== 12. Rate limit login (brute force) ==");
   let got429 = false;
   for (let i = 0; i < 12; i++) {
-    const rr = await req(anon, "POST", "/api/auth/login", { username: "admin", password: "salah" + i });
+    const rr = await req(anon, "POST", "/api/auth/login", { username: process.env.ADMIN_USERNAME || "admin", password: "salah" + i });
     if (rr.status === 429) { got429 = true; break; }
   }
   ck("Brute force login dibatasi (429)", got429);

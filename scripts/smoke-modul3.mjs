@@ -4,7 +4,7 @@ async function req(J,m,p,b){const h={};if(b!==undefined)h["Content-Type"]="appli
 let P=0,F=0;function ck(n,c){if(c){P++;console.log("  [PASS] "+n)}else{F++;console.log("  [FAIL] "+n)}}
 (async()=>{
 const A=jar();
-await req(A,"POST","/api/auth/login",{username:"admin",password:"admin123"});
+await req(A,"POST","/api/auth/login",{username: process.env.ADMIN_USERNAME || "admin",password: process.env.ADMIN_PASSWORD || "admin123"});
 console.log("== APBDes & Proyek ==");
 let r=await req(A,"GET","/api/admin/apbdes"); ck("list apbdes ("+r.json.data.length+")",r.status===200&&r.json.data.length>=6);
 r=await req(A,"POST","/api/admin/apbdes",{jenis:"belanja",nama:"Uji Belanja",anggaran:1000000,realisasi:500000}); ck("tambah apbdes",r.status===201);

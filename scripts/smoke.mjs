@@ -56,9 +56,9 @@ async function main() {
   console.log("== Admin auth ==");
   let r = await req(admin, "GET", "/api/pengajuan");
   ck("GET pengajuan tanpa login => 401", r.status === 401);
-  r = await req(admin, "POST", "/api/auth/login", { username: "admin", password: "salah" });
+  r = await req(admin, "POST", "/api/auth/login", { username: process.env.ADMIN_USERNAME || "admin", password: "salah" });
   ck("Login admin password salah => 401", r.status === 401);
-  r = await req(admin, "POST", "/api/auth/login", { username: "admin", password: "admin123" });
+  r = await req(admin, "POST", "/api/auth/login", { username: process.env.ADMIN_USERNAME || "admin", password: process.env.ADMIN_PASSWORD || "admin123" });
   ck("Login admin benar => 200", r.status === 200 && r.json?.ok);
   r = await req(admin, "GET", "/api/auth/me");
   ck("GET /api/auth/me admin", r.status === 200 && r.json?.user === "admin");

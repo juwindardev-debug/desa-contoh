@@ -147,7 +147,7 @@ async function ctx() {
   await test("Login admin", async () => {
     await p.goto(BASE + "/admin", { waitUntil: "networkidle" });
     await p.fill('input[placeholder="Masukkan username"]', "admin");
-    await p.fill('input[placeholder="Masukkan password"]', "admin123");
+    await p.fill('input[placeholder="Masukkan password"]', process.env.ADMIN_PASSWORD || "admin123");
     await Promise.all([p.waitForLoadState("networkidle"), p.click('button:has-text("Masuk Dashboard")')]);
     await p.waitForSelector("text=Ringkasan", { timeout: 15000 });
   });

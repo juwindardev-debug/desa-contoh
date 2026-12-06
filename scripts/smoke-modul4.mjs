@@ -3,7 +3,7 @@ function jar(){const j={};return{header(){return Object.entries(j).map(([k,v])=>
 async function req(J,m,p,b){const h={};if(b!==undefined)h["Content-Type"]="application/json";if(J){const x=J.header();if(x)h["Cookie"]=x;}const r=await fetch(BASE+p,{method:m,headers:h,body:b!==undefined?JSON.stringify(b):undefined,redirect:"manual"});if(J)J.absorb(r);const ct=r.headers.get("content-type")||"";let j=null,t="";if(ct.includes("json"))j=await r.json().catch(()=>null);else t=await r.text().catch(()=>"");return{status:r.status,json:j,text:t};}
 let P=0,F=0;function ck(n,c){if(c){P++;console.log("  [PASS] "+n)}else{F++;console.log("  [FAIL] "+n)}}
 (async()=>{
-const A=jar(); await req(A,"POST","/api/auth/login",{username:"admin",password:"admin123"});
+const A=jar(); await req(A,"POST","/api/auth/login",{username: process.env.ADMIN_USERNAME || "admin",password: process.env.ADMIN_PASSWORD || "admin123"});
 console.log("== Resource sisa ==");
 for(const rt of ["wilayah","jabatan","pengurus","dpt","suplemen","klasifikasi"]){
   let g=await req(A,"GET","/api/admin/resource/"+rt); ck("list "+rt+" ("+(g.json?.data?.length)+")",g.status===200&&g.json.data.length>=1);
