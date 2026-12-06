@@ -13,8 +13,9 @@ export default function LapakPage() {
   const [form, setForm] = useState({ pemesan: "", wa: "", jumlah: "1" });
   const [err, setErr] = useState("");
   const [done, setDone] = useState<string>("");
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => { fetch("/api/lapak", { cache: "no-store" }).then((r) => r.json()).then((j) => setList(j.data || [])).catch(() => {}); }, []);
+  useEffect(() => { fetch("/api/lapak", { cache: "no-store" }).then((r) => r.json()).then((j) => setList(j.data || [])).catch(() => {}).finally(() => setLoading(false)); }, []);
 
   const pesan = async (e: React.FormEvent) => {
     e.preventDefault(); setErr("");
@@ -57,7 +58,13 @@ export default function LapakPage() {
             </div>
           </div>
         ))}
-        {list.length === 0 && <div className="card-surface col-span-full p-10 text-center text-sm text-[rgb(var(--muted))]">Belum ada produk.</div>}
+        {loading && Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="animate-pulse overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))]">
+            <div className="h-32 bg-[rgb(var(--border))]/40" />
+            <div className="space-y-2 p-3"><div className="h-3 w-3/4 rounded bg-[rgb(var(--border))]/40" /><div className="h-3 w-1/2 rounded bg-[rgb(var(--border))]/40" /></div>
+          </div>
+        ))}
+        {!loading && list.length === 0 && <div className="card-surface col-span-full p-10 text-center text-sm text-[rgb(var(--muted))]">Belum ada produk.</div>}
       </div>
 
       {sel && (

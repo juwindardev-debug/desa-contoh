@@ -12,8 +12,8 @@ export const village = {
   kabupaten: "Kabupaten Contoh",
   provinsi: "Provinsi Contoh",
   address: "Jl. Contoh No. 1, Kecamatan Contoh, Kabupaten Contoh 00000",
-  phone: "0000-000000",
-  whatsapp: "6280000000000",
+  phone: "0812-3456-7890",
+  whatsapp: "6281234567890",
   email: "pemdes@contoh.desa.id",
   jamKerja: "Senin–Jumat, 08.00–16.00 WIB",
   mapsUrl: "#",
@@ -117,7 +117,7 @@ export const ringkasan = {
   penduduk: 12480,
   kk: 3860,
   umkmAktif: 214,
-  prestasiTotal: 27
+  prestasiTotal: 5 // disejajarkan dengan jumlah penghargaan yang benar-benar tercatat di `prestasi`
 };
 
 export const heroStats = [

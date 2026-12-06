@@ -37,7 +37,7 @@ export async function generateSuratPdf(p: Pengajuan): Promise<Uint8Array> {
   center("PEMERINTAH KABUPATEN CONTOH", 13, bold);
   center("KECAMATAN CONTOH", 13, bold);
   center("DESA CONTOH", 18, bold, green);
-  center("Jl. Contoh No. 1, Kecamatan Contoh · Telp. 0000-000000", 8, font, muted);
+  center("Jl. Contoh No. 1, Kecamatan Contoh · Telp. 0812-3456-7890", 8, font, muted);
   y -= 2;
   page.drawLine({ start: { x: margin, y }, end: { x: width - margin, y }, thickness: 2.5, color: green });
   y -= 26;

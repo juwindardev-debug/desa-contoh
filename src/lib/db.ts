@@ -347,7 +347,7 @@ async function seed(db: DbAdapter) {
       ["kabupaten", "Kabupaten Contoh"],
       ["provinsi", "Provinsi Contoh"],
       ["alamat", "Jl. Contoh No. 1, Kecamatan Contoh, Kabupaten Contoh 00000"],
-      ["telepon", "0000-000000"],
+      ["telepon", "0812-3456-7890"],
       ["email", "pemdes@contoh.desa.id"],
       ["jam_kerja", "Senin–Jumat, 08.00–16.00 WIB"]
     ];

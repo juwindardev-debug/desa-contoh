@@ -9,7 +9,7 @@ export default function Page() {
     <DetailPage
       eyebrow="Data Desa"
       title={<>Statistik <span className="text-gradient">Penduduk</span></>}
-      description="Data demografi Desa Contoh yang diperbarui berkala."
+      description="Data demografi Desa Contoh (data contoh/simulasi untuk demonstrasi)."
       icon={<BarChart3 className="h-7 w-7" />}
       breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Data" }, { label: "Statistik Penduduk" }]}
     >
