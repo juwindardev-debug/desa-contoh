@@ -47,10 +47,13 @@ export default function LapakPage() {
               <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase text-ink-800">{p.kategori}</span>
             </div>
             <div className="p-3">
-              <p className="line-clamp-1 text-sm font-bold">{p.nama}</p>
+              <a href={`/lapak/${p.id}`} className="line-clamp-1 text-sm font-bold transition hover:text-brand-600">{p.nama}</a>
               <p className="mt-0.5 text-sm font-extrabold text-brand-600 dark:text-brand-300">{formatRupiah(p.harga)}</p>
               <p className="text-[10px] text-[rgb(var(--muted))]">Stok {p.stok}</p>
-              <button onClick={() => { setSel(p); setDone(""); }} className="mt-2 w-full rounded-lg bg-brand-600 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700">Pesan</button>
+              <div className="mt-2 flex gap-1.5">
+                <a href={`/lapak/${p.id}`} className="flex-1 rounded-lg border border-[rgb(var(--border))] py-1.5 text-center text-xs font-semibold transition hover:border-brand-400 hover:text-brand-600">Detail</a>
+                <button onClick={() => { setSel(p); setDone(""); }} className="flex-1 rounded-lg bg-brand-600 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-700">Pesan</button>
+              </div>
             </div>
           </div>
         ))}
@@ -62,9 +65,10 @@ export default function LapakPage() {
           <div className="w-full max-w-md rounded-3xl bg-[rgb(var(--card))] p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-extrabold">Pesan: {sel.nama}</h3>
-              <button onClick={() => setSel(null)} className="grid h-8 w-8 place-items-center rounded-full border border-[rgb(var(--border))]"><X className="h-4 w-4" /></button>
+              <button onClick={() => setSel(null)} aria-label="Tutup" className="grid h-8 w-8 place-items-center rounded-full border border-[rgb(var(--border))]"><X className="h-4 w-4" /></button>
             </div>
-            <p className="mt-1 text-sm text-[rgb(var(--muted))]">{formatRupiah(sel.harga)} / item</p>
+            <p className="mt-1 text-sm text-[rgb(var(--muted))]">{formatRupiah(sel.harga)} / item · Stok {sel.stok}</p>
+            {sel.deskripsi && <p className="mt-2 rounded-xl bg-[rgb(var(--bg))] p-3 text-xs text-[rgb(var(--muted))]">{sel.deskripsi}</p>}
             <form onSubmit={pesan} className="mt-4 space-y-3">
               <input required value={form.pemesan} onChange={(e) => setForm({ ...form, pemesan: e.target.value })} placeholder="Nama pemesan" className="w-full rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--bg))] px-4 py-2.5 text-sm outline-none focus:border-brand-400" />
               <input required value={form.wa} onChange={(e) => setForm({ ...form, wa: e.target.value.replace(/\D/g, "") })} placeholder="Nomor WhatsApp" inputMode="numeric" className="w-full rounded-xl border border-[rgb(var(--border))] bg-[rgb(var(--bg))] px-4 py-2.5 text-sm outline-none focus:border-brand-400" />

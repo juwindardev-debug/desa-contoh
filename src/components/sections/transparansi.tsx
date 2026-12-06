@@ -78,7 +78,7 @@ export function Transparansi() {
           <SectionHeading
             eyebrow="Transparansi Anggaran"
             title={<>APBDes <span className="text-gradient">{apbdes.tahun}</span></>}
-            description="Setiap rupiah anggaran desa dipublikasikan secara terbuka. Pantau pendapatan, belanja, dan progres pembangunan secara real-time."
+            description="Setiap rupiah anggaran desa dipublikasikan secara terbuka. Pantau pendapatan, belanja, dan progres pembangunan, diperbarui setiap triwulan."
           />
           <a href="/api/laporan/pdf?periode=akhir" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgb(var(--border))] bg-[rgb(var(--card))] px-5 py-3 text-sm font-semibold transition hover:border-brand-400 hover:text-brand-600">
             <Download className="h-4 w-4" /> Unduh Laporan

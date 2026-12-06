@@ -1,13 +1,27 @@
 import { DetailPage } from "@/components/layout/detail-page";
-import { apbdes } from "@/lib/data";
+import { getApbdesPublic } from "@/lib/db";
+import { apbdes as staticApbdes } from "@/lib/data";
 import { formatRupiah } from "@/lib/utils";
 import { HardHat, CheckCircle2, Clock } from "lucide-react";
 
 export const metadata = { title: "Proyek Pembangunan" };
+export const dynamic = "force-dynamic";
 
-export default function Page() {
-  const total = apbdes.proyek.reduce((s, p) => s + p.pagu, 0);
-  const selesai = apbdes.proyek.filter((p) => p.status === "Selesai").length;
+type Proyek = { nama: string; pagu: number; progres: number; status: string };
+
+export default async function Page() {
+  let proyek: Proyek[] = [];
+  try {
+    const data = await getApbdesPublic();
+    proyek = (data.proyek || []).map((p: any) => ({ nama: p.nama, pagu: Number(p.pagu), progres: Number(p.progres), status: p.status }));
+  } catch {
+    proyek = [];
+  }
+  if (proyek.length === 0) proyek = staticApbdes.proyek;
+
+  const total = proyek.reduce((s, p) => s + p.pagu, 0);
+  const selesai = proyek.filter((p) => p.status === "Selesai").length;
+  const berjalan = proyek.length - selesai;
 
   return (
     <DetailPage
@@ -17,14 +31,15 @@ export default function Page() {
       icon={<HardHat className="h-7 w-7" />}
       breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Keuangan" }, { label: "Proyek Pembangunan" }]}
     >
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-        <div className="card-surface p-5"><p className="text-2xl font-extrabold">{apbdes.proyek.length}</p><p className="text-xs text-[rgb(var(--muted))]">Total proyek</p></div>
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="card-surface p-5"><p className="text-2xl font-extrabold">{proyek.length}</p><p className="text-xs text-[rgb(var(--muted))]">Total proyek</p></div>
         <div className="card-surface p-5"><p className="text-2xl font-extrabold text-brand-600 dark:text-brand-300">{selesai}</p><p className="text-xs text-[rgb(var(--muted))]">Selesai</p></div>
+        <div className="card-surface p-5"><p className="text-2xl font-extrabold text-gold-600">{berjalan}</p><p className="text-xs text-[rgb(var(--muted))]">Berjalan</p></div>
         <div className="card-surface p-5"><p className="text-2xl font-extrabold">{formatRupiah(total, true)}</p><p className="text-xs text-[rgb(var(--muted))]">Total pagu</p></div>
       </div>
 
       <div className="mt-6 space-y-3">
-        {apbdes.proyek.map((p) => (
+        {proyek.map((p) => (
           <div key={p.nama} className="card-surface p-5">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -43,6 +58,7 @@ export default function Page() {
             </div>
           </div>
         ))}
+        {proyek.length === 0 && <div className="card-surface p-10 text-center text-sm text-[rgb(var(--muted))]">Belum ada proyek pembangunan.</div>}
       </div>
     </DetailPage>
   );

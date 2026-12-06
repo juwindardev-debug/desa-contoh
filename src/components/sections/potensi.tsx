@@ -3,16 +3,29 @@
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import { wisata, umkm } from "@/lib/data";
+import { wisata, umkm as staticUmkm } from "@/lib/data";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
+import { cn, formatRupiah } from "@/lib/utils";
 import { Star, MapPin, ArrowLeft, ArrowRight, ShoppingBag, Sparkles } from "lucide-react";
+
+type Produk = { id: number; nama: string; kategori: string; harga: number; gambar: string };
 
 export function Potensi() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 });
   const [selected, setSelected] = useState(0);
   const [snaps, setSnaps] = useState<number[]>([]);
+  const [umkm, setUmkm] = useState<Produk[]>([]);
+
+  useEffect(() => {
+    fetch("/api/lapak", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j.data?.length) setUmkm(j.data.map((p: any) => ({ id: p.id, nama: p.nama, kategori: p.kategori, harga: Number(p.harga), gambar: p.gambar })));
+        else setUmkm(staticUmkm.map((u, i) => ({ id: -1 - i, nama: u.nama, kategori: u.kategori, harga: Number(String(u.harga).replace(/\D/g, "")), gambar: u.image })));
+      })
+      .catch(() => setUmkm(staticUmkm.map((u, i) => ({ id: -1 - i, nama: u.nama, kategori: u.kategori, harga: Number(String(u.harga).replace(/\D/g, "")), gambar: u.image }))));
+  }, []);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -59,7 +72,7 @@ export function Potensi() {
           <div className="-ml-5 flex">
             {wisata.map((w) => (
               <div key={w.slug} className="min-w-0 shrink-0 grow-0 basis-full pl-5 sm:basis-1/2 lg:basis-1/3">
-                <a href="/potensi/wisata" className="group relative block h-[440px] overflow-hidden rounded-3xl border border-[rgb(var(--border))] shadow-card">
+                <a href={`/potensi/wisata/${w.slug}`} className="group relative block h-[440px] overflow-hidden rounded-3xl border border-[rgb(var(--border))] shadow-card">
                   <Image
                     src={w.image}
                     alt={w.nama}
@@ -130,19 +143,19 @@ export function Potensi() {
 
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
             {umkm.map((u, i) => (
-              <Reveal key={u.nama} delay={i % 6}>
-                <div className="group overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] shadow-card transition hover:-translate-y-1 hover:shadow-soft">
-                  <div className="relative h-28 overflow-hidden">
-                    <Image src={u.image} alt={u.nama} fill sizes="200px" className="object-cover transition duration-500 group-hover:scale-110" />
+              <Reveal key={u.id} delay={i % 6}>
+                <a href="/lapak" className="group block overflow-hidden rounded-2xl border border-[rgb(var(--border))] bg-[rgb(var(--card))] shadow-card transition hover:-translate-y-1 hover:shadow-soft">
+                  <div className="relative h-28 overflow-hidden bg-[rgb(var(--bg))]">
+                    {u.gambar ? <Image src={u.gambar} alt={u.nama} fill sizes="200px" className="object-cover transition duration-500 group-hover:scale-110" /> : <div className="grid h-full place-items-center text-[rgb(var(--muted))]"><ShoppingBag className="h-6 w-6" /></div>}
                     <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase text-ink-800">
-                      {u.kategori}
+                      {u.kategori || "Produk"}
                     </span>
                   </div>
                   <div className="p-3">
                     <p className="line-clamp-1 text-sm font-bold">{u.nama}</p>
-                    <p className="mt-0.5 text-sm font-extrabold text-brand-600 dark:text-brand-300">{u.harga}</p>
+                    <p className="mt-0.5 text-sm font-extrabold text-brand-600 dark:text-brand-300">{formatRupiah(u.harga)}</p>
                   </div>
-                </div>
+                </a>
               </Reveal>
             ))}
           </div>

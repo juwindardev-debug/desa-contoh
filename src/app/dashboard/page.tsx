@@ -9,7 +9,7 @@ export default function Page() {
     <DetailPage
       eyebrow="Smart Village"
       title={<>Dashboard <span className="text-gradient">Digital Desa</span></>}
-      description="Pemantauan lingkungan & layanan berbasis IoT dalam satu layar."
+      description="Pemantauan lingkungan desa (data simulasi) dalam satu layar."
       icon={<Cpu className="h-7 w-7" />}
       breadcrumb={[{ label: "Beranda", href: "/" }, { label: "Dashboard" }]}
     >

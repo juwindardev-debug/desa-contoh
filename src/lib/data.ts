@@ -111,11 +111,20 @@ export function flattenNav(items: NavItem[] = navTree): { label: string; href: s
 }
 export const allNavLinks = flattenNav();
 
+// Angka ringkasan terpusat — dipakai di beranda, profil, dan halaman terkait agar konsisten.
+// Catatan: nilai ini adalah data contoh/simulasi (bukan data desa nyata).
+export const ringkasan = {
+  penduduk: 12480,
+  kk: 3860,
+  umkmAktif: 214,
+  prestasiTotal: 27
+};
+
 export const heroStats = [
-  { label: "Jiwa penduduk", value: 12480, suffix: "+", icon: "users" },
-  { label: "Kepala keluarga", value: 3860, suffix: "", icon: "home" },
-  { label: "UMKM aktif", value: 214, suffix: "", icon: "store" },
-  { label: "Prestasi desa", value: 27, suffix: "", icon: "award" }
+  { label: "Jiwa penduduk", value: ringkasan.penduduk, suffix: "+", icon: "users" },
+  { label: "Kepala keluarga", value: ringkasan.kk, suffix: "", icon: "home" },
+  { label: "UMKM aktif", value: ringkasan.umkmAktif, suffix: "", icon: "store" },
+  { label: "Prestasi desa", value: ringkasan.prestasiTotal, suffix: "", icon: "award" }
 ];
 
 export const highlights = [
@@ -276,7 +285,7 @@ export type Wisata = {
 
 export const wisata: Wisata[] = [
   {
-    slug: "pasar-Setaman",
+    slug: "pasar-setaman",
     nama: "Pasar Setaman",
     kategori: "Kuliner & Budaya",
     desc: "Pasar tematik tradisional dengan jajanan Jawa autentik, pertunjukan seni, dan suasana kampung yang hangat.",
@@ -294,7 +303,7 @@ export const wisata: Wisata[] = [
     harga: "Rp 15.000"
   },
   {
-    slug: "museum-Saka",
+    slug: "museum-saka",
     nama: "Museum Saka",
     kategori: "Sejarah",
     desc: "Koleksi fosil dan artefak purbakala yang menceritakan jejak kehidupan leluhur di sekitar desa.",
@@ -505,7 +514,7 @@ export const dashboard = {
 
 export const quickLinks = [
   { label: "Layanan Mandiri", desc: "Ajukan surat online", icon: "fileText", href: "/layanan" },
-  { label: "Cek Bansos", desc: "Verifikasi penerima", icon: "shield", href: "#layanan" },
-  { label: "Lapak UMKM", desc: "Belanja produk desa", icon: "store", href: "#potensi" },
-  { label: "Pengaduan", desc: "Sampaikan aspirasi", icon: "message", href: "#layanan" }
+  { label: "Info & Syarat", desc: "Persyaratan layanan", icon: "shield", href: "/layanan?tab=info" },
+  { label: "Lapak UMKM", desc: "Belanja produk desa", icon: "store", href: "/lapak" },
+  { label: "Pengaduan", desc: "Sampaikan aspirasi", icon: "message", href: "/pengaduan" }
 ];

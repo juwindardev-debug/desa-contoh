@@ -1018,6 +1018,7 @@ async function ensureMoreTables(db: DbAdapter) {
     CREATE TABLE IF NOT EXISTS pengunjung (id SERIAL PRIMARY KEY, path TEXT, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS suplemen (id SERIAL PRIMARY KEY, nama TEXT, deskripsi TEXT, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS klasifikasi (id SERIAL PRIMARY KEY, nama TEXT, kode TEXT, deskripsi TEXT, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS subscriber (id SERIAL PRIMARY KEY, email TEXT UNIQUE NOT NULL, created_at TEXT NOT NULL);
   `);
   const now = new Date().toISOString();
   const c = async (t: string) => Number((await db.query(`SELECT COUNT(*)::int AS c FROM ${t}`)).rows[0].c);
@@ -1102,4 +1103,19 @@ export async function pengunjungStats() {
 export async function getKontenById(id: number) {
   const db = await getDb();
   return (await db.query("SELECT * FROM konten WHERE id = $1", [id])).rows[0] || null;
+}
+export async function getProdukById(id: number) {
+  const db = await getDb();
+  const r = await db.query("SELECT id,nama,kategori,harga,stok,deskripsi,gambar,aktif FROM produk WHERE id = $1 AND aktif = TRUE", [id]);
+  return r.rows[0] || null;
+}
+export async function subscribeEmail(email: string): Promise<void> {
+  const db = await getDb();
+  const e = email.trim().toLowerCase();
+  const ex = await db.query("SELECT id FROM subscriber WHERE email = $1", [e]);
+  if (!ex.rows[0]) await db.query("INSERT INTO subscriber (email,created_at) VALUES ($1,$2)", [e, new Date().toISOString()]);
+}
+export async function listSubscribers() {
+  const db = await getDb();
+  return (await db.query("SELECT * FROM subscriber ORDER BY id DESC")).rows;
 }

@@ -97,7 +97,7 @@ export default function LayananPage() {
                   <li className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" /> Gratis, tanpa pungutan liar</li>
                   <li className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" /> Data pribadi dijaga kerahasiaannya</li>
                   <li className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" /> Verifikasi maksimal 1×24 jam kerja</li>
-                  <li className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" /> Bisa dipantau real-time</li>
+                  <li className="flex gap-2"><span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" /> Bisa dipantau kapan saja</li>
                 </ul>
               </div>
 

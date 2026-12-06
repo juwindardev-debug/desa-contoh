@@ -26,14 +26,11 @@ export function Dashboard() {
               <SectionHeading
                 eyebrow="Smart Village"
                 title={<>Dashboard <span className="text-gradient">desa digital</span></>}
-                description="Pemantauan lingkungan dan layanan berbasis IoT — cuaca, tinggi air sungai, kualitas udara, dan pengelolaan sampah dalam satu layar."
+                description="Pemantauan lingkungan desa: cuaca, tinggi air sungai, kualitas udara, dan pengelolaan sampah dalam satu layar."
               />
-              <div className="flex items-center gap-2 rounded-full border border-brand-500/30 bg-brand-500/10 px-4 py-2 text-xs font-semibold text-brand-600 dark:text-brand-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-                </span>
-                Data langsung · diperbarui otomatis
+              <div className="flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-400/10 px-4 py-2 text-xs font-semibold text-gold-700 dark:text-gold-300">
+                <span className="h-2 w-2 rounded-full bg-gold-500" />
+                Data simulasi · contoh tampilan
               </div>
             </div>
 
@@ -106,8 +103,8 @@ export function Dashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-auto flex items-center gap-2 rounded-2xl bg-brand-500/5 px-4 py-3 text-xs text-brand-700 dark:text-brand-300">
-                  <Cpu className="h-4 w-4 shrink-0" /> Sensor IoT terpasang di 6 titik desa
+                <div className="mt-auto flex items-center gap-2 rounded-2xl bg-gold-400/10 px-4 py-3 text-xs text-gold-700 dark:text-gold-300">
+                  <Cpu className="h-4 w-4 shrink-0" /> Angka contoh — belum terhubung sensor langsung
                 </div>
               </Reveal>
             </div>

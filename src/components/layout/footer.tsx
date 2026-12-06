@@ -8,6 +8,20 @@ import { useState } from "react";
 export function Footer() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+
+  const submitNewsletter = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setLoading(true); setErr("");
+    try {
+      const res = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "Gagal");
+      setSent(true); setEmail("");
+    } catch (e: any) { setErr(e.message); } finally { setLoading(false); }
+  };
 
   return (
     <footer className="relative overflow-hidden bg-ink-950 text-white/70">
@@ -26,27 +40,24 @@ export function Footer() {
                 Buletin bulanan berisi agenda, pengumuman, dan peluang pemberdayaan warga Desa {village.shortName}.
               </p>
             </div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (!email) return;
-                setSent(true);
-                setEmail("");
-              }}
-              className="flex w-full flex-col gap-3 sm:flex-row"
-            >
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email Anda"
-                className="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/50 outline-none transition focus:border-brand-400 focus:bg-white/15"
-              />
-              <button className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-brand-800 transition hover:bg-brand-50">
-                {sent ? "Terdaftar ✓" : "Langganan"}
-                {!sent && <Send className="h-4 w-4" />}
-              </button>
+            <form onSubmit={submitNewsletter} className="flex w-full flex-col gap-2">
+              <div className="flex w-full flex-col gap-3 sm:flex-row">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email Anda"
+                  aria-label="Email untuk buletin"
+                  className="w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white placeholder:text-white/50 outline-none transition focus:border-brand-400 focus:bg-white/15"
+                />
+                <button disabled={loading} className="flex items-center justify-center gap-2 rounded-2xl bg-white px-6 py-3.5 text-sm font-bold text-brand-800 transition hover:bg-brand-50 disabled:opacity-70">
+                  {sent ? "Terdaftar ✓" : loading ? "Memproses…" : "Langganan"}
+                  {!sent && !loading && <Send className="h-4 w-4" />}
+                </button>
+              </div>
+              {err && <p className="text-xs text-red-300">{err}</p>}
+              {sent && <p className="text-xs text-brand-200">Terima kasih! Email Anda terdaftar untuk buletin desa.</p>}
             </form>
           </div>
         </div>
