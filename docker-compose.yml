@@ -1,0 +1,37 @@
+# Opsional — menjalankan aplikasi + Postgres lokal via Docker.
+# Untuk dev cepat tanpa Docker, cukup `npm run dev` (memakai PGlite).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: desa
+      POSTGRES_PASSWORD: desa
+      POSTGRES_DB: desa_contoh
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U desa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://desa:desa@db:5432/desa_contoh
+      AUTH_SECRET: change-me-in-production-please-32chars-min
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: admin123
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

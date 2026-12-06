@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+build
+.DS_Store
+*.log
+*.log.err
+.env
+.env*.local
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# Local database (PGlite) & test logs — jangan di-commit
+data/
+server-test.log
+server-test.log.err

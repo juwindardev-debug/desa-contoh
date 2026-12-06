@@ -1,0 +1,28 @@
+feature,area,priority,original,clone,notes
+Public landing with hero and village intro,public site,must,yes,yes,
+Profile tabs (history vision mission potential),public site,must,yes,yes,
+Government apparatus and institutions,public site,must,yes,yes,
+Population statistics charts,public site,must,yes,yes,
+APBDes transparency with budget vs realization,public site,must,yes,yes,
+Tourism carousel and UMKM lapak,public site,must,yes,yes,
+News announcements and agenda,public site,must,yes,yes,
+Dark mode responsive and animations,public site,should,yes,yes,
+Floating chatbot assistant,public site,could,yes,yes,
+IoT smart-village dashboard,public site,could,yes,partial,data simulated no live sensors
+Multi-step service request wizard,services,must,yes,yes,
+Document upload in request,services,must,yes,yes,persisted base64 in DB + download endpoint
+Form validation (NIK WA documents),services,must,yes,yes,
+Ticket number generated on submit,services,must,yes,yes,
+Track request status by ticket,services,must,yes,yes,
+Email notification on status change,notifications,should,yes,partial,SMTP adapter simulated unless configured
+WhatsApp notification on status change,notifications,should,yes,partial,gateway adapter simulated unless configured
+Auto-generate letter PDF,services,should,yes,yes,
+Admin login with secure session,admin,must,yes,yes,JWT httpOnly cookie
+Admin list filter and search,admin,must,yes,yes,
+Admin change status with audit history,admin,must,yes,yes,
+Admin KPI and status chart,admin,should,yes,yes,
+Export data to CSV,admin,could,yes,yes,client CSV download wired
+Public complaint form,public site,should,yes,yes,
+Village map embed,public site,could,yes,yes,
+Realtime websocket updates,admin,could,yes,skip,not needed polling refresh is enough
+Third-party marketplace integration,integrations,could,yes,skip,their partner network not rebuilt
